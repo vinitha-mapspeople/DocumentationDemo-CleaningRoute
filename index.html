@@ -1,0 +1,1588 @@
+<!-- index.html -->
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MapsIndoors</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Mapbox GL JS CSS -->
+    <link href='https://api.mapbox.com/mapbox-gl-js/v3.10.0/mapbox-gl.css' rel='stylesheet' />
+    <!-- MapsIndoors SDK (already included from initial setup) -->
+    <script src="https://app.mapsindoors.com/mapsindoors/js/sdk/4.41.0/mapsindoors-4.41.0.js.gz"
+            integrity="sha384-3lk3cwVPj5MpUyo5T605mB0PMHLLisIhNrSREQsQHjD9EXkHBjz9ETgopmTbfMDc"
+            crossorigin="anonymous"></script>
+    <!-- Mapbox GL JS -->
+    <script src='https://api.mapbox.com/mapbox-gl-js/v3.10.0/mapbox-gl.js'></script>
+    <!--Font Awesome for icons-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <!-- This div will hold map -->
+    <div class="container">
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-title">
+                    <i class="fas fa-broom"></i>
+                    <span>Cleaning Dashboard</span>
+                </div>
+                <div class="sidebar-subtitle">Manage cleaning tasks and optimize routes</div>
+            </div>
+            <div class="tab-container">
+                <div class="tab active" data-tab="rooms">Rooms</div>
+                <div class="tab" data-tab="route">Route Planning</div>
+            </div>
+            <div class="tab-content active" id="rooms-tab">
+                <div class="room-list" id="room-list"><div class="room-card needs-cleaning selected" data-id="10f7423f99974eefa16e789d">
+                        <div class="room-header">
+                            <div class="room-name">Fury</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="0c8faab4baf74c81a838a515">
+                        <div class="room-header">
+                            <div class="room-name">Good, the Bad, and the Ugly</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 20</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="09273fac9f2e4130a66603b3">
+                        <div class="room-header">
+                            <div class="room-name">Reservoir Dogs</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="095a9d58f4e1437e9869655d">
+                        <div class="room-header">
+                            <div class="room-name">Django</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="04e5056318544e168bb34e60">
+                        <div class="room-header">
+                            <div class="room-name">Back to the Future</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="150b6c729a7f48f0af674df5">
+                        <div class="room-header">
+                            <div class="room-name">Sixth Sense</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="19d8249252c04dfc9d56acce">
+                        <div class="room-header">
+                            <div class="room-name">Taxi Driver</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="15881c280291483ea544f7fb">
+                        <div class="room-header">
+                            <div class="room-name">Raiders of the Lost Ark</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="36e27b1f512e430f9ab6ec3d">
+                        <div class="room-header">
+                            <div class="room-name">Apocalypse Now</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="30d6c6e79e1645a58f7d6b0e">
+                        <div class="room-header">
+                            <div class="room-name">Come and See</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="374ff6d8c6a342389c1adf9c">
+                        <div class="room-header">
+                            <div class="room-name">Beverly Hills Cop</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="38b14d74046c4d0285729c8f">
+                        <div class="room-header">
+                            <div class="room-name">Hangover</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="466bc9610b1342f785eaf1cb">
+                        <div class="room-header">
+                            <div class="room-name">Avatar</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="52c21b239f36477eb6975ff5">
+                        <div class="room-header">
+                            <div class="room-name">Lion King</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="4b03f59c6bff4c05b350a591">
+                        <div class="room-header">
+                            <div class="room-name">Modern Times</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="46738c9b0859454f81e9eec3">
+                        <div class="room-header">
+                            <div class="room-name">Interstellar</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 20</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="594f8ba1f1f743e5bc28c87f">
+                        <div class="room-header">
+                            <div class="room-name">Truman Show</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="56481db528d948a68a8559aa">
+                        <div class="room-header">
+                            <div class="room-name">Memento</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="597cd022074046f2b7911490">
+                        <div class="room-header">
+                            <div class="room-name">Oldboy</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="56ef583078d047d6ab1846e5">
+                        <div class="room-header">
+                            <div class="room-name">One Flew Over the Cuckoo's Nest</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 20</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="68b43ae9beb94466abdac2c9">
+                        <div class="room-header">
+                            <div class="room-name">Goonies</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="74156230aa00489c80efd7d7">
+                        <div class="room-header">
+                            <div class="room-name">Superbad</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="779dd95513b440fa9c6a4021">
+                        <div class="room-header">
+                            <div class="room-name">Ocean's Eleven</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="77adf66732a0425bae881f65">
+                        <div class="room-header">
+                            <div class="room-name">Clue</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="877d9439b0f4495bb9468fef">
+                        <div class="room-header">
+                            <div class="room-name">Gladiator</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="82be6c61fabe4997b1d77400">
+                        <div class="room-header">
+                            <div class="room-name">Alien </div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="7f52a940ae9647ff8ffbd389">
+                        <div class="room-header">
+                            <div class="room-name">Selena</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="802d4400434a494c85afeb60">
+                        <div class="room-header">
+                            <div class="room-name">Moana</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="9149cd29afba4d619b565426">
+                        <div class="room-header">
+                            <div class="room-name">Tropic Thunder</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="91a330dac47a4dfbbad36229">
+                        <div class="room-header">
+                            <div class="room-name">How Stella Got Her Groove Back</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="99e27c48e8b54837955a7fa1">
+                        <div class="room-header">
+                            <div class="room-name">Shrek</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="92d09accbf9c44a49a0fb0f1">
+                        <div class="room-header">
+                            <div class="room-name">Fight Club</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 20</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="be15f00160484a5c9dd7d8e9">
+                        <div class="room-header">
+                            <div class="room-name">Kill Bill</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="b217ec31d9f54718be827121">
+                        <div class="room-header">
+                            <div class="room-name">Cinderella</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="acb6230251094191a4756038">
+                        <div class="room-header">
+                            <div class="room-name">Inception</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 20</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="ace22730392e4c18a3981a7b">
+                        <div class="room-header">
+                            <div class="room-name">Jurassic Park</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="cf1ef37fdc1c468092ef6b72">
+                        <div class="room-header">
+                            <div class="room-name">Big Lebowski</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="c5065d83785a4c48a504ac27">
+                        <div class="room-header">
+                            <div class="room-name">Barbie</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="c5e417eeb42d45018f019509">
+                        <div class="room-header">
+                            <div class="room-name">Dark Knight</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 20</div>
+                            
+                        </div>
+                    </div><div class="room-card needs-cleaning" data-id="ccf75bb6a40c45c0b8e13571">
+                        <div class="room-header">
+                            <div class="room-name">Scream</div>
+                            <div class="room-status needs-cleaning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Cleaning</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            
+                        </div>
+                    </div><div class="room-card clean" data-id="0d34925cec5943079d860b75">
+                        <div class="room-header">
+                            <div class="room-name">Rear Window</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            <div>Last cleaned: 1 day ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="125a46d7528e451e94bdbcdc">
+                        <div class="room-header">
+                            <div class="room-name">Matrix</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 20</div>
+                            <div>Last cleaned: 3 hours ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="0384b079fbbf458abc15f904">
+                        <div class="room-header">
+                            <div class="room-name">Casablanca</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            <div>Last cleaned: 1 day ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="1325bd8037f049b5bc404871">
+                        <div class="room-header">
+                            <div class="room-name">Once Upon a Time in the West</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            <div>Last cleaned: 1 day ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="041ddc3a9e274c00a9aa8782">
+                        <div class="room-header">
+                            <div class="room-name">Joker</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            <div>Last cleaned: 1 day ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="045bd6c2d7de4d478dce0a0c">
+                        <div class="room-header">
+                            <div class="room-name">City Lights</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            <div>Last cleaned: 1 day ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="25ece1236a6f4b81b0af83ad">
+                        <div class="room-header">
+                            <div class="room-name">Gaurdians of the Galaxy</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            <div>Last cleaned: 1 day ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="2cee814d532347248ee5c5b6">
+                        <div class="room-header">
+                            <div class="room-name">Usual Suspects</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            <div>Last cleaned: 13 hours ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="1f771418788f45458948fd72">
+                        <div class="room-header">
+                            <div class="room-name">Empire Strikes Back</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 20</div>
+                            <div>Last cleaned: 8 hours ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="2ef519f60d3b4cfda31e58e0">
+                        <div class="room-header">
+                            <div class="room-name">Anchor Man</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            <div>Last cleaned: 17 hours ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="2fa558975fd0463e8547d7ab">
+                        <div class="room-header">
+                            <div class="room-name">Die Hard</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            <div>Last cleaned: 1 day ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="20827eaf815a453d828d42e3">
+                        <div class="room-header">
+                            <div class="room-name">Blade Runner</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            <div>Last cleaned: 1 day ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="4092dd6ff67a4735a2bab7fd">
+                        <div class="room-header">
+                            <div class="room-name">Titanic</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            <div>Last cleaned: 1 hour ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="411d016f7b6c42eb98b40f6b">
+                        <div class="room-header">
+                            <div class="room-name">Silence of the Lambs</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 20</div>
+                            <div>Last cleaned: 3 minutes ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="3dbc916aaacc44c1b1ba8fbc">
+                        <div class="room-header">
+                            <div class="room-name">Animal House</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            <div>Last cleaned: 1 day ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="416c864cd0de4ded8af200aa">
+                        <div class="room-header">
+                            <div class="room-name">E.T.</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            <div>Last cleaned: 1 day ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="4246512a8e7c4121812437a4">
+                        <div class="room-header">
+                            <div class="room-name">Ghostbusters</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            <div>Last cleaned: 1 day ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="465da2b2f19248959e7139cc">
+                        <div class="room-header">
+                            <div class="room-name">Grandma's Boy</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            <div>Last cleaned: 19 hours ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="4b5bd856eae84e5581badb0b">
+                        <div class="room-header">
+                            <div class="room-name">My Cousin Vinny</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            <div>Last cleaned: 3 hours ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="4bb1ae806015483a860d02d8">
+                        <div class="room-header">
+                            <div class="room-name">Mean Girls</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            <div>Last cleaned: 1 day ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="4511e46efe5945268a146ff3">
+                        <div class="room-header">
+                            <div class="room-name">Space Odyssey</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            <div>Last cleaned: 1 day ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="48cba7c3ca60485aae2bd717">
+                        <div class="room-header">
+                            <div class="room-name">Ocean's Twelve</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            <div>Last cleaned: 4 hours ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="4d5e9fedc53c470a849000fa">
+                        <div class="room-header">
+                            <div class="room-name">Blazing Saddles</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            <div>Last cleaned: 4 hours ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="559e8e579bda4c288886a122">
+                        <div class="room-header">
+                            <div class="room-name">The Shining</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            <div>Last cleaned: 21 hours ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="4fd36bca17f44d9c8ccdf55b">
+                        <div class="room-header">
+                            <div class="room-name">Willy Wonka</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            <div>Last cleaned: 1 day ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="5d9f9f5fb9754d5ab8da9239">
+                        <div class="room-header">
+                            <div class="room-name">Batman</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            <div>Last cleaned: 1 day ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="501ec62a2e87407d9335e422">
+                        <div class="room-header">
+                            <div class="room-name">Pulp Fiction</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 20</div>
+                            <div>Last cleaned: 3 hours ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="508097cc2ea745559e6d1c11">
+                        <div class="room-header">
+                            <div class="room-name">Coco</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            <div>Last cleaned: 14 hours ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="5e94a2089a6c407b8c8265ec">
+                        <div class="room-header">
+                            <div class="room-name">Forrest Gump</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 20</div>
+                            <div>Last cleaned: 16 hours ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="62a50c53735f4c7a8a33f7bf">
+                        <div class="room-header">
+                            <div class="room-name">A New Hope</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            <div>Last cleaned: 2 hours ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="6f620d5deb5746e08abd3223">
+                        <div class="room-header">
+                            <div class="room-name">WALL-E</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            <div>Last cleaned: 8 hours ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="755f8a05da274012b7ad5348">
+                        <div class="room-header">
+                            <div class="room-name">Toy Story</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            <div>Last cleaned: 1 day ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="78760ee888814d4c84735d4d">
+                        <div class="room-header">
+                            <div class="room-name">Sunset Blvd</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            <div>Last cleaned: 1 day ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="78f62747742e4a9189b748a3">
+                        <div class="room-header">
+                            <div class="room-name">Men in Black</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            <div>Last cleaned: 1 day ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="7e66c8726ef241768bfe1981">
+                        <div class="room-header">
+                            <div class="room-name">Departed</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            <div>Last cleaned: 19 hours ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="7f0976d4a50440e7b484285b">
+                        <div class="room-header">
+                            <div class="room-name">Spider Man</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 20</div>
+                            <div>Last cleaned: 1 day ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="8962c09227254fbb9468da3a">
+                        <div class="room-header">
+                            <div class="room-name">Braveheart</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            <div>Last cleaned: 1 day ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="85b05ea4fd684feaa98072a0">
+                        <div class="room-header">
+                            <div class="room-name">Dumb and Dumber</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            <div>Last cleaned: 11 hours ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="8ff86bff36c84188a8612848">
+                        <div class="room-header">
+                            <div class="room-name">Good Will Hunting</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            <div>Last cleaned: 1 day ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="8aa2359f84b5431cb1e06450">
+                        <div class="room-header">
+                            <div class="room-name">Happy Gilmore</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            <div>Last cleaned: 1 day ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="8b771abc76844ee3a8bb8c0f">
+                        <div class="room-header">
+                            <div class="room-name">Nacho Libre</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            <div>Last cleaned: 16 hours ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="95638c803f6f4c21b4eb3298">
+                        <div class="room-header">
+                            <div class="room-name">Heat</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            <div>Last cleaned: 21 hours ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="9347fb4444a6482ba62b3575">
+                        <div class="room-header">
+                            <div class="room-name">Scarface</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            <div>Last cleaned: 12 hours ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="9b9723e83b6345ea816a2d18">
+                        <div class="room-header">
+                            <div class="room-name">Wolf of Wall Street</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            <div>Last cleaned: 20 hours ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="9bae79b90f0c435dbd0c7f92">
+                        <div class="room-header">
+                            <div class="room-name">Casino</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            <div>Last cleaned: 23 hours ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="a1e017cf474e49a38bfaee6f">
+                        <div class="room-header">
+                            <div class="room-name">Fargo</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            <div>Last cleaned: 1 day ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="ae5197aa57b1462fbadf2e26">
+                        <div class="room-header">
+                            <div class="room-name">Singing in the Rain</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            <div>Last cleaned: 1 day ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="b05624b4c42c45b2863dab94">
+                        <div class="room-header">
+                            <div class="room-name">Saving Private Ryan</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            <div>Last cleaned: 1 day ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="b3b443ce17d041f8b87145b3">
+                        <div class="room-header">
+                            <div class="room-name">Waiting to Exhale</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            <div>Last cleaned: 2 hours ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="c2677038162946d2951e2d18">
+                        <div class="room-header">
+                            <div class="room-name">Oppenheimer</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            <div>Last cleaned: 1 day ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="c9ee47c5398c4d39889f43f6">
+                        <div class="room-header">
+                            <div class="room-name">Ocean's Thirteen</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            <div>Last cleaned: 8 hours ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="ca9da5dbe83846a284cfbbcf">
+                        <div class="room-header">
+                            <div class="room-name">Groundhog Day </div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            <div>Last cleaned: 12 hours ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="ba5c8e0c992143ceb7f6e076">
+                        <div class="room-header">
+                            <div class="room-name">The Crow</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            <div>Last cleaned: 10 hours ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="cf11233b60e84e0590b60cf5">
+                        <div class="room-header">
+                            <div class="room-name">Finding Nemo</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            <div>Last cleaned: 1 day ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="bc558e263b3747748d04c217">
+                        <div class="room-header">
+                            <div class="room-name">Transformers</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            <div>Last cleaned: 1 day ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="de2f48022cd3412789b75eea">
+                        <div class="room-header">
+                            <div class="room-name">Frozen</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            <div>Last cleaned: 5 hours ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="daf01604e187468fa50d7655">
+                        <div class="room-header">
+                            <div class="room-name">Green Mile</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            <div>Last cleaned: 2 hours ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="c8438bff20124125a76f70db">
+                        <div class="room-header">
+                            <div class="room-name">Lawrence of Arabia</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 30</div>
+                            <div>Last cleaned: 11 hours ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="d360a61916614d2fa50a5475">
+                        <div class="room-header">
+                            <div class="room-name">Ferris Bueller</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            <div>Last cleaned: 19 hours ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="dc350b2cb51e4fdeac6d6d42">
+                        <div class="room-header">
+                            <div class="room-name">12 Angry Men</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 20</div>
+                            <div>Last cleaned: 1 hour ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="cleaning-start">
+                        <div class="room-header">
+                            <div class="room-name">Cleaning Start</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            <div>Last cleaned: 0 minutes ago</div>
+                        </div>
+                    </div><div class="room-card clean" data-id="cleaning-end">
+                        <div class="room-header">
+                            <div class="room-name">Cleaning End</div>
+                            <div class="room-status clean">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Clean</span>
+                            </div>
+                        </div>
+                        <div class="room-details">
+                            <div>Floor 0</div>
+                            <div>Last cleaned: 0 minutes ago</div>
+                        </div>
+                    </div></div>
+            </div>
+            <div class="tab-content" id="route-tab">
+        <div class="route-planning">
+            <div class="route-form">
+                <div class="form-group">
+                    <label class="form-label">Start/End Points</label>
+                    <div style="background-color: var(--primary-light); padding: 10px; border-radius: 6px; margin-bottom: 15px;">
+                        <div style="display: flex; align-items: center; margin-bottom: 8px;">
+                            <i class="fas fa-play-circle" style="color: var(--clean-color); margin-right: 10px;"></i>
+                            <span><strong>Starting Point:</strong> Cleaning Start</span>
+                        </div>
+                        <div style="display: flex; align-items: center;">
+                            <i class="fas fa-stop-circle" style="color: var(--needs-cleaning-color); margin-right: 10px;"></i>
+                            <span><strong>Ending Point:</strong> Cleaning End</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Rooms to Clean</label>
+                    <div class="room-checklist" id="room-checklist" style="max-height: 450px; overflow-y: auto; border: 1px solid var(--border-color); border-radius: 6px; padding: 10px;"><div style="display: flex; gap: 10px; padding: 10px; background-color: var(--bg-color); border-radius: 8px; margin-bottom: 15px;">
+                    <button class="btn btn-secondary" id="select-all-rooms" style="flex: 1; padding: 10px; border-radius: 6px; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                        <i class="fas fa-check-square"></i>
+                        <span>Select All</span>
+                    </button>
+                    <button class="btn btn-secondary" id="select-ten-rooms" style="flex: 1; padding: 10px; border-radius: 6px; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                        <i class="fas fa-random"></i>
+                        <span>Select 10</span>
+                    </button>
+                    <button class="btn btn-secondary" id="clear-selected-rooms" style="flex: 1; padding: 10px; border-radius: 6px; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                        <i class="fas fa-square"></i>
+                        <span>Clear All</span>
+                    </button>
+                </div><div style="max-height: 400px; overflow-y: auto; border-radius: 8px; border: 1px solid var(--border-color);"><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-10f7423f99974eefa16e789d" value="10f7423f99974eefa16e789d" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-10f7423f99974eefa16e789d" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Fury</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 0
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-0c8faab4baf74c81a838a515" value="0c8faab4baf74c81a838a515" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-0c8faab4baf74c81a838a515" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Good, the Bad, and the Ugly</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 20
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-09273fac9f2e4130a66603b3" value="09273fac9f2e4130a66603b3" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-09273fac9f2e4130a66603b3" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Reservoir Dogs</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 0
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-095a9d58f4e1437e9869655d" value="095a9d58f4e1437e9869655d" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-095a9d58f4e1437e9869655d" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Django</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 0
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-04e5056318544e168bb34e60" value="04e5056318544e168bb34e60" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-04e5056318544e168bb34e60" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Back to the Future</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 0
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-150b6c729a7f48f0af674df5" value="150b6c729a7f48f0af674df5" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-150b6c729a7f48f0af674df5" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Sixth Sense</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 0
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-19d8249252c04dfc9d56acce" value="19d8249252c04dfc9d56acce" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-19d8249252c04dfc9d56acce" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Taxi Driver</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 0
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-15881c280291483ea544f7fb" value="15881c280291483ea544f7fb" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-15881c280291483ea544f7fb" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Raiders of the Lost Ark</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 30
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-36e27b1f512e430f9ab6ec3d" value="36e27b1f512e430f9ab6ec3d" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-36e27b1f512e430f9ab6ec3d" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Apocalypse Now</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 30
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-30d6c6e79e1645a58f7d6b0e" value="30d6c6e79e1645a58f7d6b0e" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-30d6c6e79e1645a58f7d6b0e" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Come and See</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 30
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-374ff6d8c6a342389c1adf9c" value="374ff6d8c6a342389c1adf9c" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-374ff6d8c6a342389c1adf9c" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Beverly Hills Cop</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 0
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-38b14d74046c4d0285729c8f" value="38b14d74046c4d0285729c8f" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-38b14d74046c4d0285729c8f" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Hangover</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 0
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-466bc9610b1342f785eaf1cb" value="466bc9610b1342f785eaf1cb" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-466bc9610b1342f785eaf1cb" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Avatar</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 0
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-52c21b239f36477eb6975ff5" value="52c21b239f36477eb6975ff5" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-52c21b239f36477eb6975ff5" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Lion King</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 30
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-4b03f59c6bff4c05b350a591" value="4b03f59c6bff4c05b350a591" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-4b03f59c6bff4c05b350a591" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Modern Times</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 30
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-46738c9b0859454f81e9eec3" value="46738c9b0859454f81e9eec3" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-46738c9b0859454f81e9eec3" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Interstellar</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 20
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-594f8ba1f1f743e5bc28c87f" value="594f8ba1f1f743e5bc28c87f" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-594f8ba1f1f743e5bc28c87f" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Truman Show</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 0
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-56481db528d948a68a8559aa" value="56481db528d948a68a8559aa" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-56481db528d948a68a8559aa" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Memento</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 30
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-597cd022074046f2b7911490" value="597cd022074046f2b7911490" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-597cd022074046f2b7911490" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Oldboy</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 30
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-56ef583078d047d6ab1846e5" value="56ef583078d047d6ab1846e5" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-56ef583078d047d6ab1846e5" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">One Flew Over the Cuckoo's Nest</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 20
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-68b43ae9beb94466abdac2c9" value="68b43ae9beb94466abdac2c9" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-68b43ae9beb94466abdac2c9" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Goonies</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 0
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-74156230aa00489c80efd7d7" value="74156230aa00489c80efd7d7" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-74156230aa00489c80efd7d7" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Superbad</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 0
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-779dd95513b440fa9c6a4021" value="779dd95513b440fa9c6a4021" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-779dd95513b440fa9c6a4021" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Ocean's Eleven</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 0
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-77adf66732a0425bae881f65" value="77adf66732a0425bae881f65" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-77adf66732a0425bae881f65" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Clue</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 0
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-877d9439b0f4495bb9468fef" value="877d9439b0f4495bb9468fef" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-877d9439b0f4495bb9468fef" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Gladiator</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 30
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-82be6c61fabe4997b1d77400" value="82be6c61fabe4997b1d77400" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-82be6c61fabe4997b1d77400" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Alien </div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 0
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-7f52a940ae9647ff8ffbd389" value="7f52a940ae9647ff8ffbd389" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-7f52a940ae9647ff8ffbd389" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Selena</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 30
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-802d4400434a494c85afeb60" value="802d4400434a494c85afeb60" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-802d4400434a494c85afeb60" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Moana</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 0
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-9149cd29afba4d619b565426" value="9149cd29afba4d619b565426" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-9149cd29afba4d619b565426" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Tropic Thunder</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 0
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-91a330dac47a4dfbbad36229" value="91a330dac47a4dfbbad36229" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-91a330dac47a4dfbbad36229" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">How Stella Got Her Groove Back</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 30
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-99e27c48e8b54837955a7fa1" value="99e27c48e8b54837955a7fa1" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-99e27c48e8b54837955a7fa1" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Shrek</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 0
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-92d09accbf9c44a49a0fb0f1" value="92d09accbf9c44a49a0fb0f1" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-92d09accbf9c44a49a0fb0f1" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Fight Club</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 20
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-be15f00160484a5c9dd7d8e9" value="be15f00160484a5c9dd7d8e9" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-be15f00160484a5c9dd7d8e9" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Kill Bill</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 0
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-b217ec31d9f54718be827121" value="b217ec31d9f54718be827121" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-b217ec31d9f54718be827121" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Cinderella</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 30
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-acb6230251094191a4756038" value="acb6230251094191a4756038" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-acb6230251094191a4756038" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Inception</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 20
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-ace22730392e4c18a3981a7b" value="ace22730392e4c18a3981a7b" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-ace22730392e4c18a3981a7b" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Jurassic Park</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 0
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-cf1ef37fdc1c468092ef6b72" value="cf1ef37fdc1c468092ef6b72" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-cf1ef37fdc1c468092ef6b72" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Big Lebowski</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 0
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-c5065d83785a4c48a504ac27" value="c5065d83785a4c48a504ac27" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-c5065d83785a4c48a504ac27" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Barbie</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 30
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-c5e417eeb42d45018f019509" value="c5e417eeb42d45018f019509" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-c5e417eeb42d45018f019509" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Dark Knight</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 20
+                        </div>
+                    </label></div><div class="room-checklist-item" style="display: flex; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-color); background-color: white;"><input type="checkbox" id="room-ccf75bb6a40c45c0b8e13571" value="ccf75bb6a40c45c0b8e13571" style="margin-right: 12px; width: 18px; height: 18px;"><label for="room-ccf75bb6a40c45c0b8e13571" style="flex: 1 1 0%; cursor: pointer;">
+                        <div style="font-weight: 500; font-size: 1rem;">Scream</div>
+                        <div style="font-size: 0.85rem; color: var(--text-light);">
+                            Floor 30
+                        </div>
+                    </label></div></div></div>
+                </div>
+                
+                <div style="margin-top: 20px;">
+                    <button class="btn btn-primary" id="calculate-route">
+                        <i class="fas fa-route"></i>
+                        Calculate Optimized Route
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+
+        <div class="map-container">
+            <div id="map"></div>
+            <div class="info-card" id="info-card">
+                <div class="info-card-header">
+                    <div class="info-card-title" id="info-card-title">Fury</div>
+                    <button class="info-card-close" id="info-card-close">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="info-card-content">
+                    <div class="info-card-status needs-cleaning" id="info-card-status"><i class="fas fa-exclamation-triangle"></i><span>Needs Cleaning</span></div>
+                    <div class="info-card-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span id="info-card-location">Floor 0</span>
+                    </div>
+                    <div class="info-card-detail">
+                        <i class="fas fa-clock"></i>
+                        <span id="info-card-last-cleaned">Not recently cleaned</span>
+                    </div>
+                </div>
+                <div class="info-card-actions" id="info-card-actions">
+                        <button class="btn btn-primary" id="start-cleaning">
+                            <i class="fas fa-broom"></i>
+                            Start Cleaning
+                        </button>
+                    </div>
+            </div>
+
+            <div class="action-menu" id="route-menu">
+                <div class="action-menu-header">Navigation &amp; Cleaning</div>
+                <div id="current-room-info" style="margin-bottom: 15px; background: rgba(255,255,255,0.8); padding: 10px; border-radius: 4px;">
+                    <div style="font-weight: 600; font-size: 1.1rem; margin-bottom: 5px;" id="route-room-name">Room Name</div>
+                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;" id="route-room-status">
+                        <i class="fas fa-exclamation-triangle" style="color: var(--needs-cleaning-color);"></i>
+                        <span>Needs Cleaning</span>
+                    </div>
+                </div>
+                <div class="route-actions">
+                    <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                        <button class="btn btn-secondary" id="previous-stop" style="flex: 1;">
+                            <i class="fas fa-arrow-left"></i>
+                            Previous
+                        </button>
+                        <button class="btn btn-primary" id="next-stop" style="flex: 1;">
+                            <i class="fas fa-arrow-right"></i>
+                            Next
+                        </button>
+                    </div>
+                    <div style="font-size: 0.85rem; text-align: center; margin-bottom: 10px;" id="progress-indicator">Stop 1 of 5</div>
+                    <button class="btn btn-secondary" id="cancel-route" style="width: 100%;">
+                        <i class="fas fa-times"></i>
+                        Cancel Route
+                    </button>
+                </div>
+            </div>
+
+            <button class="toggle-legend" id="toggle-legend">
+                <i class="fas fa-info"></i>
+            </button>
+
+            <div class="legend" id="legend">
+                <div class="legend-title">Room Status</div>
+                <div class="legend-item">
+                    <div class="legend-color clean"></div>
+                    <span>Clean</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color needs-cleaning"></div>
+                    <span>Needs Cleaning</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color in-progress"></div>
+                    <span>Cleaning in Progress</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
